@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinZ-Tech | Web Design, Engineering & Scale-Up Digital</title>
+  <meta name="description" content="Jasa pembuatan website profesional oleh MinZ-Tech. Mulai dari Rp 500rb hingga Rp 5jt. Desain premium, performa tinggi, siap scale-up marketing." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#05090F',
+              900: '#0A111A',
+              800: '#101B29',
+              700: '#172538',
+            },
+            gold: {
+              300: '#F8E3A3',
+              400: '#E6C265',
+              500: '#D4AF37',
+              600: '#AA8228',
+            },
+            cyber: {
+              400: '#38BDF8',
+              500: '#00A8FF',
+              600: '#0284C7',
+            }
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold-grad: linear-gradient(135deg, #F8E3A3 0%, #D4AF37 50%, #9E761F 100%);
+      --cyber-glow: 0 0 20px rgba(0, 168, 255, 0.35);
+      --gold-glow: 0 0 24px rgba(212, 175, 55, 0.25);
+    }
+
+    body {
+      background-color: #05090F;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Metallic Gold Text */
+    .text-gold-gradient {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Brushed Gold Button */
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #070D14;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Cyber Glass Panel */
+    .glass-panel {
+      background: rgba(16, 27, 41, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .glass-panel-cyber {
+      background: rgba(10, 17, 26, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 168, 255, 0.22);
+    }
+
+    /* Spotlight Hover Effect on Cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 168, 255, 0.12), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05090F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Typing Indicator */
+    .typing-dot {
+      animation: typingPulse 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingPulse {
+      0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Highlight Pulse for Auto-filled Form */
+    @keyframes formHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(0, 168, 255, 0.7); border-color: #00A8FF; }
+      70% { box-shadow: 0 0 0 18px rgba(0, 168, 255, 0); border-color: #D4AF37; }
+      100% { box-shadow: 0 0 0 0 rgba(0, 168, 255, 0); }
+    }
+    .highlight-pulse {
+      animation: formHighlight 1.6s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyber-500/30 selection:text-gold-300">
+
+  <!-- Interactive Background Canvas -->
+  <canvas id="circuit-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-65"></canvas>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <nav class="glass-panel rounded-2xl px-5 py-3 flex items-center justify-between shadow-2xl">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(0,168,255,0.45)] transition-transform duration-300 group-hover:scale-105">
+              <defs>
+                <linearGradient id="goldLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F8E3A3"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9E761F"/>
+                </linearGradient>
+              </defs>
+              <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="url(#goldLogo)" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="50,12 82,30 82,70 50,88 18,70 18,30" fill="none" stroke="#00A8FF" stroke-width="1.2" opacity="0.8"/>
+              <path d="M26 68 V34 L50 52 L74 34 V68 M36 68 V48 L50 59 L64 48 V68" fill="none" stroke="url(#goldLogo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="88" cy="28" r="5" fill="#0A111A" stroke="url(#goldLogo)" stroke-width="2.5"/>
+              <circle cx="88" cy="28" r="2.2" fill="#00A8FF"/>
+              <circle cx="12" cy="72" r="5" fill="#0A111A" stroke="url(#goldLogo)" stroke-width="2.5"/>
+              <circle cx="12" cy="72" r="2.2" fill="#00A8FF"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl tracking-tight text-gold-gradient">MinZ-Tech</span>
+            <span class="block text-[10px] font-mono tracking-widest text-cyber-400 uppercase -mt-1">Design &amp; Engineering</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#architecture" class="hover:text-gold-400 transition-colors">Arsitektur</a>
+          <a href="#roadmap" class="hover:text-gold-400 transition-colors">Level-Up &amp; Scale</a>
+          <a href="#pricing" class="hover:text-gold-400 transition-colors">Pricing</a>
+          <a href="#order-section" class="hover:text-gold-400 transition-colors">Order Form</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openAIChat('scaleup')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono border border-cyber-500/40 bg-cyber-500/10 text-cyber-400 hover:bg-cyber-500/20 transition-all">
+            <span class="w-2 h-2 rounded-full bg-cyber-400 animate-pulse"></span>
+            Tanya MinZ AI
+          </button>
+          <a href="#order-section" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+            <span>Start Project</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative z-10 pt-36 pb-20 lg:pt-44 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-7 hero-stagger">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-gold-500/30 text-xs font-mono text-gold-300">
+          <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyber-400"></i>
+          <span>FULL-STACK WEB DESIGN &amp; SCALE-UP SYSTEM</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
+          Bangun Website <br />
+          <span class="text-gold-gradient">Berstandar Engineer</span> &amp; <br />
+          Siap <span class="text-cyber-400 underline decoration-cyber-500/40 underline-offset-8">Scale-Up</span> Bisnis.
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          MinZ-Tech menggabungkan estetika desain modern, kode bersih berkecepatan tinggi, dan arsitektur konversi marketing. Mulai dari <strong>Rp 500rb</strong> untuk Landing Page hingga <strong>Rp 5jt</strong> untuk Custom Web App siap ekspansi.
+        </p>
+
+        <!-- Key Metrics Pills -->
+        <div class="flex flex-wrap gap-3 pt-1">
+          <div class="px-3.5 py-2 rounded-xl bg-obsidian-800/80 border border-slate-700/60 text-xs font-mono flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 text-gold-400"></i>
+            <span>Lighthouse 98+ Speed</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-obsidian-800/80 border border-slate-700/60 text-xs font-mono flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-cyber-400"></i>
+            <span>Clean Code &amp; SEO Ready</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-obsidian-800/80 border border-slate-700/60 text-xs font-mono flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+            <span>Pixel &amp; Funnel Integrated</span>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#pricing" class="btn-gold px-6 py-3.5 rounded-xl text-sm flex items-center gap-2">
+            <span>Lihat Paket (500rb - 5jt)</span>
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </a>
+          <button onclick="openAIChat('basic')" class="px-6 py-3.5 rounded-xl text-sm font-semibold glass-panel-cyber text-white hover:border-cyber-400 transition-all flex items-center gap-2.5 group">
+            <i data-lucide="bot" class="w-4 h-4 text-cyber-400 group-hover:rotate-12 transition-transform"></i>
+            <span>Konsultasi AI Architect</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: MinZ-Core Overview Card (Unified Glass & Spotlight Design) -->
+      <div class="lg:col-span-5 hero-stagger">
+        <div class="spotlight-card glass-panel-cyber rounded-2xl p-6 sm:p-7 border-t-2 border-t-cyber-400 shadow-[0_0_50px_rgba(0,168,255,0.14)] space-y-5">
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-cyber-500/15 border border-cyber-500/35 flex items-center justify-center text-cyber-400 shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-cyber-400">MinZ-Core // Spec</span>
+                <h2 class="font-display text-lg font-bold text-white leading-tight">Project Architecture</h2>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30 shrink-0">
+              v2.6 PROD
+            </span>
+          </div>
+
+          <!-- Structured Specification Table (Matching other cards) -->
+          <div class="divide-y divide-slate-800/80 border-y border-slate-800/80 text-xs">
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i data-lucide="palette" class="w-3.5 h-3.5 text-gold-400"></i>
+                UI &amp; Motion Design
+              </span>
+              <span class="font-mono font-medium text-white text-right">Bespoke Luxury + GSAP</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5 text-cyber-400"></i>
+                Conversion Mode
+              </span>
+              <span class="font-mono font-medium text-cyber-300 text-right">Scale-Up Funnel &amp; Pixel</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-400"></i>
+                Investment Tier
+              </span>
+              <span class="font-mono font-bold text-gold-gradient text-right">Rp 500rb – Rp 5jt</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <span class="text-slate-400 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-400"></i>
+                Security &amp; Edge CDN
+              </span>
+              <span class="font-mono font-medium text-emerald-400 text-right">SSL Grade A+ &amp; Cloudflare</span>
+            </div>
+          </div>
+
+          <!-- Telemetry Metrics Panel -->
+          <div class="bg-obsidian-900/75 rounded-xl p-4 border border-slate-800/90 space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                <span class="text-slate-400">Core Web Vitals &amp; Speed</span>
+                <span class="text-emerald-400 font-semibold">99 / 100</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full w-[99%] bg-gradient-to-r from-cyber-500 to-emerald-400 rounded-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                <span class="text-slate-400">Technical SEO &amp; Schema</span>
+                <span class="text-gold-400 font-semibold">100 / 100</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full w-full bg-gradient-to-r from-gold-600 to-gold-300 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Quick Portal Tiles -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="openAIChat('scaleup')" class="p-3 rounded-xl bg-obsidian-800/80 hover:bg-cyber-500/10 border border-slate-700/60 hover:border-cyber-400/50 text-left transition-all group">
+              <div class="text-[10px] font-mono text-slate-400">AI Consultant</div>
+              <div class="text-xs text-cyber-400 font-semibold mt-1 flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  Online 24/7
+                </span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+              </div>
+            </button>
+            <a href="https://wa.me/6288742748277?text=Halo%20MinZ-Tech!%20Saya%20ingin%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener" class="p-3 rounded-xl bg-obsidian-800/80 hover:bg-gold-500/10 border border-slate-700/60 hover:border-gold-400/50 text-left transition-all group">
+              <div class="text-[10px] font-mono text-slate-400">Direct WA Portal</div>
+              <div class="text-xs text-gold-300 font-semibold mt-1 flex items-center justify-between">
+                <span>0887-4274-8277</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECH STACK & ENGINEERING CAPABILITIES ==================== -->
+  <section id="architecture" class="relative z-10 py-16 border-y border-slate-800/70 bg-obsidian-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 gs-reveal">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyber-400">Engineering Standards</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Dibangun dengan Stack Industri Modern</h2>
+        <p class="text-slate-400 text-sm mt-2">Bukan sekadar template kaku. Kami menulis arsitektur yang cepat, aman, dan mudah dikembangkan seiring pertumbuhan bisnis Anda.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="spotlight-card glass-panel p-6 rounded-2xl gs-reveal">
+          <div class="w-11 h-11 rounded-xl bg-cyber-500/15 border border-cyber-500/30 flex items-center justify-center text-cyber-400 mb-4">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Clean Front-End</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">React, Next.js, Tailwind CSS, GSAP Motion, dan HTML5 Semantik untuk tampilan responsif pixel-perfect.</p>
+        </div>
+
+        <div class="spotlight-card glass-panel p-6 rounded-2xl gs-reveal">
+          <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-4">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Scalable Back-End</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Node.js, Laravel, REST/GraphQL API, Database terenkripsi, hingga integrasi Payment Gateway (Midtrans/Xendit).</p>
+        </div>
+
+        <div class="spotlight-card glass-panel p-6 rounded-2xl gs-reveal">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Scale-Up Marketing</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Meta Pixel, TikTok Pixel, GA4, Server-Side Tracking, dan struktur Copywriting AIDA untuk optimasi iklan.</p>
+        </div>
+
+        <div class="spotlight-card glass-panel p-6 rounded-2xl gs-reveal">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Security &amp; Edge CDN</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">SSL Grade A+, Cloudflare Protection, optimasi WebP/AVIF, dan proteksi anti-DDoS agar web stabil 99.9%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ROADMAP: BASIC TO SCALE-UP ==================== -->
+  <section id="roadmap" class="relative z-10 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 gs-reveal">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-400">Evolution Blueprint</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Dari <span class="text-gold-gradient">Basic</span> Hingga <span class="text-cyber-400">Scale-Up</span></h2>
+      </div>
+      <button onclick="openAIChat('levelup')" class="inline-flex items-center gap-2 text-xs font-mono text-cyber-400 hover:text-white transition-colors">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Minta AI jelaskan roadmap bisnis Anda &rarr;</span>
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Phase 1 -->
+      <div class="spotlight-card glass-panel rounded-2xl p-6 border-t-2 border-t-slate-400 gs-reveal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">FASE 01 // BASIC</span>
+          <i data-lucide="compass" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Digital Presence</h3>
+        <p class="text-sm text-slate-400 mt-2 mb-4">Fondasi kuat untuk bisnis baru atau personal brand agar tampil kredibel di mata klien.</p>
+        <ul class="space-y-2 text-xs text-slate-300 font-mono">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cyber-400"></i> Domain &amp; SSL Setup</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cyber-400"></i> High-Converting Landing Page</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-cyber-400"></i> Direct WhatsApp Lead Flow</li>
+        </ul>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="spotlight-card glass-panel rounded-2xl p-6 border-t-2 border-t-gold-400 gs-reveal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-gold-500/15 text-gold-300">FASE 02 // LEVEL-UP</span>
+          <i data-lucide="cpu" class="w-5 h-5 text-gold-400"></i>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Automated System</h3>
+        <p class="text-sm text-slate-400 mt-2 mb-4">Mengubah website dari sekadar brosur menjadi mesin operasional &amp; transaksi otomatis.</p>
+        <ul class="space-y-2 text-xs text-slate-300 font-mono">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-400"></i> Custom CMS / Admin Dashboard</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-400"></i> Payment Gateway &amp; Booking</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-gold-400"></i> Technical SEO &amp; Blog Engine</li>
+        </ul>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="spotlight-card glass-panel-cyber rounded-2xl p-6 border-t-2 border-t-cyber-400 gs-reveal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber-500/20 text-cyber-400">FASE 03 // SCALE-UP</span>
+          <i data-lucide="rocket" class="w-5 h-5 text-cyber-400"></i>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Growth &amp; Ads Machine</h3>
+        <p class="text-sm text-slate-400 mt-2 mb-4">Siap diguyur traffic Meta/Google Ads dengan tracking akurat dan optimasi konversi tinggi.</p>
+        <ul class="space-y-2 text-xs text-slate-300 font-mono">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Meta Pixel CAPI &amp; GA4 Funnel</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> A/B Testing &amp; CRO Copywriting</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> AI Chatbot &amp; CRM Integration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING SECTION (500rb - 5jt) ==================== -->
+  <section id="pricing" class="relative z-10 py-20 bg-obsidian-900/60 border-y border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 gs-reveal">
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-400">Transparent Investment</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Paket Website <span class="text-gold-gradient">Rp 500rb – Rp 5jt</span></h2>
+        <p class="text-slate-400 text-sm mt-3">Pilih tier sesuai tahap bisnis Anda. Klik paket mana saja untuk mengisi form order secara otomatis.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <!-- Tier 1: 500rb -->
+        <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between gs-reveal">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-400 uppercase">Tier 01</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Basic Launch</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Starter Landing</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-sm text-slate-400">Rp</span>
+              <span class="font-display text-3xl font-bold text-white">500.000</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">Cocok untuk UMKM, portofolio personal, atau validasi produk cepat.</p>
+            <div class="my-5 border-t border-slate-800"></div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> 1 Halaman Landing Page Modern</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Mobile-First Responsive</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Integrasi Tombol WhatsApp</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Basic On-Page SEO + SSL</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Estimasi 2–3 Hari Kerja</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Starter Landing (Rp 500.000)', 'Basic')" class="mt-7 w-full py-2.5 rounded-xl border border-slate-600 hover:border-cyber-400 hover:bg-cyber-500/10 text-xs font-semibold text-white transition-all">
+            Pilih Paket 500rb
+          </button>
+        </div>
+
+        <!-- Tier 2: 1.5jt -->
+        <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between gs-reveal">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-400 uppercase">Tier 02</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-gold-500/15 text-gold-300">Bisnis Aktif</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Business Pro</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-sm text-slate-400">Rp</span>
+              <span class="font-display text-3xl font-bold text-gold-gradient">1.500.000</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">Company profile profesional &amp; multi-halaman untuk meningkatkan kepercayaan klien.</p>
+            <div class="my-5 border-t border-slate-800"></div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Hingga 5 Halaman Custom</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Free Domain (.com / .id) + Cloud Hosting</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Animasi UI Interaktif (GSAP)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Google Analytics &amp; Search Console</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Estimasi 4–6 Hari Kerja</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Business Pro (Rp 1.500.000)', 'Level-Up')" class="mt-7 w-full py-2.5 rounded-xl border border-gold-500/40 hover:bg-gold-500/15 text-xs font-semibold text-gold-300 transition-all">
+            Pilih Paket 1.5jt
+          </button>
+        </div>
+
+        <!-- Tier 3: 3jt (MOST POPULAR) -->
+        <div class="spotlight-card glass-panel-cyber rounded-2xl p-6 flex flex-col justify-between relative border-2 border-cyber-500/50 shadow-[0_0_35px_rgba(0,168,255,0.16)] gs-reveal">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-cyber-500 to-blue-600 text-[10px] font-mono font-bold text-white tracking-wider uppercase shadow-lg">
+            Best Value // Scale-Up Ready
+          </div>
+          <div>
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xs font-mono text-cyber-400 uppercase">Tier 03</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyber-500/20 text-cyber-400">Growth Funnel</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Scale-Up Commerce</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-sm text-slate-400">Rp</span>
+              <span class="font-display text-3xl font-bold text-cyber-400">3.000.000</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">E-Commerce / Funnel Website siap iklan Meta Ads &amp; konversi otomatis.</p>
+            <div class="my-5 border-t border-slate-800"></div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Multi-page + Katalog / Booking</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Payment Gateway (QRIS/VA/E-Wallet)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Meta Pixel + Conversion API Setup</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Copywriting Framework (AIDA)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-400 shrink-0"></i> Dashboard Admin + Training</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Scale-Up Commerce (Rp 3.000.000)', 'Scale-Up Marketing')" class="mt-7 w-full py-3 rounded-xl btn-gold text-xs">
+            Pilih Paket 3jt
+          </button>
+        </div>
+
+        <!-- Tier 4: 5jt -->
+        <div class="spotlight-card glass-panel rounded-2xl p-6 flex flex-col justify-between border border-gold-500/35 gs-reveal">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-gold-400 uppercase">Tier 04</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-gold-500/20 text-gold-300">Full Custom</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Enterprise System</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-sm text-slate-400">Rp</span>
+              <span class="font-display text-3xl font-bold text-gold-gradient">5.000.000</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">Custom Web Application, SaaS MVP, Integrasi AI, dan arsitektur enterprise.</p>
+            <div class="my-5 border-t border-slate-800"></div>
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Full-Stack Custom (Next.js/Laravel)</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Integrasi AI Assistant &amp; REST API</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Multi-Role User &amp; Analytics Panel</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Full Scale-Up Marketing Funnel</li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i> Priority Support 3 Bulan</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Enterprise System (Rp 5.000.000)', 'Scale-Up Marketing')" class="mt-7 w-full py-2.5 rounded-xl border border-gold-400/50 hover:bg-gold-500/20 text-xs font-semibold text-gold-300 transition-all">
+            Pilih Paket 5jt
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ORDER FORM & WHATSAPP PORTAL ==================== -->
+  <section id="order-section" class="relative z-10 py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Info & Direct WA Portal -->
+      <div class="lg:col-span-5 space-y-6 gs-reveal">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyber-400">Deployment Portal</span>
+        <h2 class="font-display text-3xl font-bold text-white leading-tight">
+          Mulai Proyek Bersama <span class="text-gold-gradient">MinZ-Tech</span>
+        </h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Isi detail kebutuhan website Anda di samping, atau gunakan <strong>MinZ AI Assistant</strong> untuk merancang spesifikasi teknis dan mengisi formulir ini secara otomatis.
+        </p>
+
+        <!-- Direct WA Portal Card -->
+        <div class="glass-panel-cyber rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <i data-lucide="message-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-xs font-mono text-emerald-400 uppercase">Direct WhatsApp Portal</div>
+              <div class="font-display font-bold text-lg text-white">0887-4274-8277</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400">Butuh respon cepat atau diskusi NDA proyek khusus? Hubungi tim engineer kami langsung via WhatsApp.</p>
+          <a href="https://wa.me/6288742748277?text=Halo%20MinZ-Tech!%20Saya%20tertarik%20untuk%20membuat%20website%20dan%20ingin%20konsultasi%20lebih%20lanjut." target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Buka Portal WhatsApp Sekarang</span>
+          </a>
+        </div>
+
+        <!-- AI Shortcut -->
+        <div class="p-4 rounded-xl border border-slate-800 bg-obsidian-900/70 flex items-center justify-between gap-4">
+          <div class="text-xs text-slate-300">
+            Masih bingung memilih paket <strong>500rb – 5jt</strong>?
+          </div>
+          <button onclick="openAIChat('scaleup')" class="shrink-0 px-3 py-2 rounded-lg bg-cyber-500/15 border border-cyber-500/40 text-cyber-400 text-xs font-mono hover:bg-cyber-500/25 transition-all">
+            Tanya AI &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Order Form -->
+      <div class="lg:col-span-7 gs-reveal">
+        <form id="orderForm" class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5 transition-all">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Formulir Order Website</h3>
+              <p class="text-xs text-slate-400">Otomatis terkoneksi ke WhatsApp Portal MinZ-Tech</p>
+            </div>
+            <span id="autoFillBadge" class="hidden px-2.5 py-1 rounded-full bg-cyber-500/20 border border-cyber-400 text-[10px] font-mono text-cyber-300">
+              AI Auto-Filled
+            </span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Nama Lengkap *</label>
+              <input type="text" id="orderName" required placeholder="Contoh: Andi Pratama" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-cyber-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Nama Bisnis / Brand *</label>
+              <input type="text" id="orderBrand" required placeholder="Contoh: Kopi Nusantara / PT Maju" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-cyber-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Pilih Paket (500rb - 5jt) *</label>
+              <select id="orderPackage" required class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-gold-400 focus:outline-none text-sm text-white">
+                <option value="Starter Landing (Rp 500.000)">Starter Landing — Rp 500.000</option>
+                <option value="Business Pro (Rp 1.500.000)">Business Pro — Rp 1.500.000</option>
+                <option value="Scale-Up Commerce (Rp 3.000.000)" selected>Scale-Up Commerce — Rp 3.000.000</option>
+                <option value="Enterprise System (Rp 5.000.000)">Enterprise System — Rp 5.000.000</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1.5">Fokus / Mode Strategi</label>
+              <select id="orderMode" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-cyber-400 focus:outline-none text-sm text-white">
+                <option value="Basic">Basic (Company Profile / Landing)</option>
+                <option value="Level-Up">Level-Up (CMS, Booking, Payment)</option>
+                <option value="Scale-Up Marketing" selected>Scale-Up Marketing (Ads, Pixel, Funnel)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">Detail Kebutuhan &amp; Fitur Tambahan</label>
+            <textarea id="orderNotes" rows="4" placeholder="Jelaskan konsep website, referensi desain, atau fitur khusus yang diinginkan..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-slate-700 focus:border-cyber-400 focus:outline-none text-sm text-white placeholder-slate-500"></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Kirim Order via WhatsApp Portal (088742748277)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-obsidian-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-gold-gradient text-base">MinZ-Tech</span>
+        <span>&copy; 2026 Design &amp; Engineering Studio.</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="#pricing" class="hover:text-gold-400">Pricing 500rb-5jt</a>
+        <a href="https://wa.me/6288742748277" target="_blank" class="text-emerald-400 hover:underline">WA: 088742748277</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING AI ASSISTANT TRIGGER ==================== -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div id="aiTooltip" class="hidden sm:block glass-panel-cyber px-3.5 py-2 rounded-xl text-xs text-slate-200 shadow-xl border border-cyber-500/40 animate-bounce">
+      <span class="text-cyber-400 font-semibold">MinZ AI Architect:</span> Tanya teknis web &amp; strategi Scale-Up!
+    </div>
+    <button onclick="toggleAIChat()" id="aiToggleBtn" aria-label="Buka MinZ AI Assistant" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyber-500 to-blue-700 text-white shadow-[0_0_25px_rgba(0,168,255,0.5)] border border-cyber-300/40 flex items-center justify-center hover:scale-105 transition-transform relative">
+      <i data-lucide="bot" class="w-7 h-7"></i>
+      <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-obsidian-950"></span>
+    </button>
+  </div>
+
+  <!-- ==================== MINZ AI ASSISTANT DRAWER / MODAL ==================== -->
+  <div id="aiChatWindow" class="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] h-[590px] max-h-[80vh] glass-panel-cyber rounded-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85)] border border-cyber-500/40 flex flex-col overflow-hidden hidden transform transition-all duration-300 scale-95 opacity-0">
+    <!-- AI Header -->
+    <div class="p-4 bg-obsidian-900/95 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-cyber-500/20 border border-cyber-400/50 flex items-center justify-center text-cyber-400">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+            MinZ AI Architect
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="text-[10px] font-mono text-cyber-400">Web Tech &amp; Scale-Up Strategist</div>
+        </div>
+      </div>
+      <button onclick="toggleAIChat()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- AI Mode Switcher (Basic | Level-Up | Scale-Up Marketing) -->
+    <div class="px-3 py-2 bg-obsidian-950/90 border-b border-slate-800 flex gap-1.5">
+      <button onclick="setAIMode('basic')" id="mode-basic" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all border border-transparent text-slate-400 hover:text-white">
+        Basic &amp; Tech
+      </button>
+      <button onclick="setAIMode('levelup')" id="mode-levelup" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all border border-transparent text-slate-400 hover:text-white">
+        Level-Up Dev
+      </button>
+      <button onclick="setAIMode('scaleup')" id="mode-scaleup" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all border border-cyber-500/50 bg-cyber-500/15 text-cyber-300 font-semibold">
+        Scale-Up Mkt
+      </button>
+    </div>
+
+    <!-- Messages Container -->
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs leading-relaxed"></div>
+
+    <!-- Quick Prompt Chips -->
+    <div id="aiQuickChips" class="px-3 py-2 border-t border-slate-800/80 bg-obsidian-900/60 flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+    <!-- Input Bar -->
+    <form id="aiForm" class="p-3 bg-obsidian-950 border-t border-slate-800 flex items-center gap-2">
+      <input type="text" id="aiInput" placeholder="Tanya domain, Next.js, Meta Pixel, atau paket..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-800/80 border border-slate-700 focus:border-cyber-400 focus:outline-none text-xs text-white placeholder-slate-500" />
+      <button type="submit" class="p-2.5 rounded-xl bg-cyber-500 hover:bg-cyber-400 text-obsidian-950 font-bold transition-colors">
+        <i data-lucide="send-horizontal" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    // 1. Initialize Icons
+    lucide.createIcons();
+
+    // 2. Spotlight Hover Effect on Cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-stagger', {
+      y: 28,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.14,
+      ease: 'power3.out'
+    });
+
+    gsap.utils.toArray('.gs-reveal').forEach(el => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        },
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out'
+      });
+    });
+
+    // 4. Interactive Tech Circuit Canvas Background
+    (function initCircuitCanvas() {
+      const canvas = document.getElementById('circuit-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      let mouse = { x: -999, y: -999 };
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      resize();
+
+      const count = Math.min(55, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          isGold: Math.random() > 0.6
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          let p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.isGold ? 1.7 : 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = p.isGold ? 'rgba(212, 175, 55, 0.55)' : 'rgba(0, 168, 255, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            let p2 = particles[j];
+            let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = p.isGold ? `rgba(212, 175, 55, ${0.12 * (1 - dist / 130)})` : `rgba(0, 168, 255, ${0.14 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mDist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(0, 168, 255, ${0.28 * (1 - mDist / 160)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // 5. Order Form & WhatsApp Portal Logic
+    const WA_NUMBER = '6288742748277';
+
+    function selectPackage(packageVal, modeVal, autoNotes = '') {
+      const pkgSelect = document.getElementById('orderPackage');
+      const modeSelect = document.getElementById('orderMode');
+      const notesArea = document.getElementById('orderNotes');
+      const formEl = document.getElementById('orderForm');
+      const badge = document.getElementById('autoFillBadge');
+
+      pkgSelect.value = packageVal;
+      modeSelect.value = modeVal;
+      if (autoNotes) {
+        notesArea.value = autoNotes;
+        badge.classList.remove('hidden');
+      }
+
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      formEl.classList.remove('highlight-pulse');
+      void formEl.offsetWidth;
+      formEl.classList.add('highlight-pulse');
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('orderName').value.trim();
+      const brand = document.getElementById('orderBrand').value.trim();
+      const pkg = document.getElementById('orderPackage').value;
+      const mode = document.getElementById('orderMode').value;
+      const notes = document.getElementById('orderNotes').value.trim() || 'Mohon rekomendasi arsitektur terbaik dari MinZ-Tech.';
+
+      const message =
+        `Halo *MinZ-Tech*, saya ingin order pembuatan website:\n\n` +
+        `👤 *Nama:* ${name}\n` +
+        `🏢 *Bisnis/Brand:* ${brand}\n` +
+        `📦 *Paket Dipilih:* ${pkg}\n` +
+        `🚀 *Fokus Mode:* ${mode}\n` +
+        `📝 *Catatan Teknis:* ${notes}\n\n` +
+        `Mohon info langkah selanjutnya & jadwal diskusi. Terima kasih!`;
+
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    });
+
+    // 6. MINZ AI ARCHITECT ENGINE
+    let aiOpen = false;
+    let currentAIMode = 'scaleup';
+
+    const modeConfig = {
+      basic: {
+        label: 'Basic & Tech',
+        intro: 'Mode **Basic & Architecture** aktif. Saya siap menjelaskan fondasi website: pemilihan domain (.com/.id), Cloud Hosting vs VPS, SSL, struktur UI/UX, hingga paket hemat mulai **Rp 500rb**.',
+        chips: ['Apa bedanya 500rb vs 1.5jt?', 'Cara kerja Domain & Hosting?', 'Rekomendasi web UMKM baru']
+      },
+      levelup: {
+        label: 'Level-Up Dev',
+        intro: 'Mode **Level-Up Engineering** aktif. Tanya saya tentang arsitektur Next.js/Laravel, REST API, integrasi Payment Gateway (QRIS/VA), Dashboard Admin, serta Technical SEO.',
+        chips: ['Bisa integrasi Payment Gateway?', 'Kenapa speed web penting?', 'Paket Level-Up terbaik?']
+      },
+      scaleup: {
+        label: 'Scale-Up Mkt',
+        intro: 'Mode **Scale-Up Marketing** aktif. Saya dirancang dengan pengetahuan CRO (Conversion Rate Optimization), Meta Pixel & CAPI, Google Analytics 4, dan funneling agar website Anda menghasilkan profit.',
+        chips: ['Strategi web siap Meta Ads', 'Optimasi konversi (CRO)', 'Rekomendasi paket Scale-Up']
+      }
+    };
+
+    function toggleAIChat() {
+      const win = document.getElementById('aiChatWindow');
+      const tooltip = document.getElementById('aiTooltip');
+      aiOpen = !aiOpen;
+      if (aiOpen) {
+        if (tooltip) tooltip.style.display = 'none';
+        win.classList.remove('hidden');
+        setTimeout(() => {
+          win.classList.remove('scale-95', 'opacity-0');
+          win.classList.add('scale-100', 'opacity-100');
+        }, 15);
+      } else {
+        win.classList.remove('scale-100', 'opacity-100');
+        win.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => win.classList.add('hidden'), 250);
+      }
+    }
+
+    function openAIChat(mode) {
+      if (!aiOpen) toggleAIChat();
+      setAIMode(mode);
+    }
+
+    function setAIMode(mode) {
+      currentAIMode = mode;
+      ['basic', 'levelup', 'scaleup'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        if (m === mode) {
+          btn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all border border-cyber-500/50 bg-cyber-500/15 text-cyber-300 font-semibold';
+        } else {
+          btn.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-mono transition-all border border-transparent text-slate-400 hover:text-white';
+        }
+      });
+
+      const chipsEl = document.getElementById('aiQuickChips');
+      chipsEl.innerHTML = '';
+      modeConfig[mode].chips.forEach(text => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-cyber-500/20 border border-slate-700 hover:border-cyber-500/40 text-[11px] text-slate-300 transition-colors';
+        btn.textContent = text;
+        btn.onclick = () => handleUserQuery(text);
+        chipsEl.appendChild(btn);
+      });
+
+      appendAIMessage(modeConfig[mode].intro, {
+        pkg: mode === 'basic' ? 'Starter Landing (Rp 500.000)' : mode === 'levelup' ? 'Business Pro (Rp 1.500.000)' : 'Scale-Up Commerce (Rp 3.000.000)',
+        modeLabel: mode === 'basic' ? 'Basic' : mode === 'levelup' ? 'Level-Up' : 'Scale-Up Marketing',
+        brief: `Konsultasi via MinZ AI (${modeConfig[mode].label})`
+      });
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = 'flex justify-end';
+      div.innerHTML = `<div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-cyber-500/20 border border-cyber-500/40 text-white">${escapeHtml(text)}</div>`;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendAIMessage(markdownText, actionData = null) {
+      const container = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = 'flex justify-start';
+
+      const formatted = markdownText
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-gold-300">$1</strong>')
+        .replace(/\n/g, '<br/>');
+
+      let actionHtml = '';
+      if (actionData) {
+        const waMsg = encodeURIComponent(`Halo MinZ-Tech! Saya baru saja konsultasi dengan MinZ AI Architect.\nPaket rekomendasi: ${actionData.pkg}\nMode: ${actionData.modeLabel}\nDetail: ${actionData.brief}`);
+        actionHtml = `
+          <div class="mt-3 pt-2.5 border-t border-slate-700/70 flex flex-wrap gap-2">
+            <button onclick="autoFillFromAI('${actionData.pkg}', '${actionData.modeLabel}', '${escapeAttr(actionData.brief)}')" class="px-2.5 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-300 text-[11px] font-mono flex items-center gap-1 transition-all">
+              <span>⚡ Auto-Isi Form Order</span>
+            </button>
+            <a href="https://wa.me/${WA_NUMBER}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-[11px] font-mono flex items-center gap-1 transition-all">
+              <span>💬 Portal WA 088742748277</span>
+            </a>
+          </div>
+        `;
+      }
+
+      div.innerHTML = `
+        <div class="max-w-[90%] px-3.5 py-3 rounded-2xl rounded-tl-sm bg-obsidian-800/95 border border-slate-700/80 text-slate-200 shadow-md">
+          ${formatted}
+          ${actionHtml}
+        </div>
+      `;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function autoFillFromAI(pkg, modeLabel, brief) {
+      if (window.innerWidth < 768 && aiOpen) toggleAIChat();
+      selectPackage(pkg, modeLabel, brief);
+    }
+
+    function generateAIResponse(query) {
+      const q = query.toLowerCase();
+
+      if (q.includes('500') || q.includes('1.5') || q.includes('3jt') || q.includes('5jt') || q.includes('harga') || q.includes('beda') || q.includes('paket')) {
+        return {
+          text: `Berikut panduan investasi di **MinZ-Tech** sesuai skala bisnis:\n• **Rp 500.000 (Starter Landing):** 1 halaman cepat, responsif, integrasi WA, ideal untuk validasi produk/UMKM.\n• **Rp 1.500.000 (Business Pro):** Multi-halaman (s/d 5 page), domain & cloud hosting, GSAP animation, SEO dasar.\n• **Rp 3.000.000 (Scale-Up Commerce):** Katalog/Booking, Payment Gateway, Meta Pixel CAPI & copywriting AIDA.\n• **Rp 5.000.000 (Enterprise System):** Custom Web App (Next.js/Laravel), AI integration, API & full funnel.\n\nIngin saya isikan paket yang paling pas ke Form Order?`,
+          action: {
+            pkg: q.includes('500') ? 'Starter Landing (Rp 500.000)' : q.includes('5jt') ? 'Enterprise System (Rp 5.000.000)' : 'Scale-Up Commerce (Rp 3.000.000)',
+            modeLabel: 'Scale-Up Marketing',
+            brief: 'Pemilihan paket berdasarkan konsultasi perbandingan tier MinZ AI.'
+          }
+        };
+      }
+
+      if (q.includes('domain') || q.includes('hosting') || q.includes('vps') || q.includes('ssl') || q.includes('umkm')) {
+        return {
+          text: `Untuk fondasi yang kokoh (Basic to Pro):\n1. **Domain (.com / .id):** Identitas brand yang meningkatkan trust.\n2. **Cloud Hosting / Edge CDN:** Memastikan TTFB (Time to First Byte) < 200ms sehingga pengunjung tidak kabur saat loading.\n3. **SSL (HTTPS):** Wajib agar tidak diblokir browser & disukai algoritma Google.\n\nUntuk UMKM baru, paket **Starter (Rp 500rb)** atau **Business Pro (Rp 1.5jt)** sudah siap online tanpa pusing teknis.`,
+          action: {
+            pkg: 'Business Pro (Rp 1.500.000)',
+            modeLabel: 'Basic',
+            brief: 'Setup Domain, Cloud Hosting cepat, SSL Grade A+, dan Company Profile UMKM.'
+          }
+        };
+      }
+
+      if (q.includes('payment') || q.includes('gateway') || q.includes('midtrans') || q.includes('xendit') || q.includes('speed') || q.includes('api') || q.includes('laravel') || q.includes('next')) {
+        return {
+          text: `Di fase **Level-Up Engineering**, kami membangun sistem otomatis:\n• **Tech Stack:** Next.js / React + Tailwind untuk frontend ultra-cepat (Lighthouse 95+), serta Node.js/Laravel untuk backend.\n• **Payment Gateway:** Integrasi QRIS, Virtual Account, & E-Wallet otomatis (Midtrans/Xendit) dengan verifikasi webhook real-time.\n• **Kecepatan:** Optimasi image WebP, lazy loading, & code-splitting sehingga bounce rate turun drastis.`,
+          action: {
+            pkg: 'Scale-Up Commerce (Rp 3.000.000)',
+            modeLabel: 'Level-Up',
+            brief: 'Web performa tinggi dengan integrasi Payment Gateway (QRIS/VA) & Admin Dashboard.'
+          }
+        };
+      }
+
+      if (q.includes('scale') || q.includes('ads') || q.includes('iklan') || q.includes('pixel') || q.includes('cro') || q.includes('konversi') || q.includes('marketing') || q.includes('funnel')) {
+        return {
+          text: `Rahasia website yang **menghasilkan profit saat diiklankan (Scale-Up Mode)**:\n1. **Meta Pixel + Conversions API (CAPI):** Mengirim data event (ViewContent, AddToCart, Lead/Purchase) secara akurat meski user pakai iOS/AdBlocker.\n2. **CRO & Copywriting AIDA:** Hero section menjawab pain-point dalam 3 detik, disertai social proof & CTA kontras tinggi.\n3. **Speed < 1.5 Detik:** Menghemat biaya CPC/CPA Meta Ads & Google Ads hingga 30%!\n\nPaket **Scale-Up Commerce (Rp 3jt)** atau **Enterprise (Rp 5jt)** sudah include setup ini.`,
+          action: {
+            pkg: 'Scale-Up Commerce (Rp 3.000.000)',
+            modeLabel: 'Scale-Up Marketing',
+            brief: 'Website siap Scale-Up Meta Ads: Meta Pixel CAPI, GA4, Copywriting AIDA, & Speed Optimization.'
+          }
+        };
+      }
+
+      if (q.includes('order') || q.includes('pesan') || q.includes('buat') || q.includes('wa') || q.includes('kontak')) {
+        return {
+          text: `Siap! Anda bisa langsung klik tombol **Auto-Isi Form Order** di bawah ini untuk melengkapi data proyek, atau langsung terhubung dengan tim kami di **WhatsApp 088742748277**.`,
+          action: {
+            pkg: 'Scale-Up Commerce (Rp 3.000.000)',
+            modeLabel: 'Scale-Up Marketing',
+            brief: 'Siap memulai pembuatan website bersama MinZ-Tech.'
+          }
+        };
+      }
+
+      const fallbackPkg = currentAIMode === 'basic'
+        ? 'Starter Landing (Rp 500.000)'
+        : currentAIMode === 'levelup'
+          ? 'Business Pro (Rp 1.500.000)'
+          : 'Scale-Up Commerce (Rp 3.000.000)';
+
+      return {
+        text: `Pertanyaan menarik! Di mode **${modeConfig[currentAIMode].label}**, kami menyarankan arsitektur yang menyeimbangkan **kecepatan loading (< 1.5s)**, **desain custom sesuai branding**, dan **alur CTA yang jelas ke WhatsApp/Checkout**.\n\nCeritakan jenis bisnis Anda (misal: FnB, Jasa, Toko Online, atau SaaS) agar saya bisa merancang spesifikasi & estimasi paket (Rp 500rb – Rp 5jt) yang paling tepat!`,
+        action: {
+          pkg: fallbackPkg,
+          modeLabel: currentAIMode === 'basic' ? 'Basic' : currentAIMode === 'levelup' ? 'Level-Up' : 'Scale-Up Marketing',
+          brief: `Kebutuhan khusus: "${query}"`
+        }
+      };
+    }
+
+    function handleUserQuery(text) {
+      if (!text.trim()) return;
+      appendUserMessage(text);
+
+      const container = document.getElementById('aiMessages');
+      const typingDiv = document.createElement('div');
+      typingDiv.id = 'aiTyping';
+      typingDiv.className = 'flex justify-start';
+      typingDiv.innerHTML = `
+        <div class="px-4 py-3 rounded-2xl bg-obsidian-800 border border-slate-700 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 typing-dot"></span>
+        </div>`;
+      container.appendChild(typingDiv);
+      container.scrollTop = container.scrollHeight;
+
+      setTimeout(() => {
+        const t = document.getElementById('aiTyping');
+        if (t) t.remove();
+        const res = generateAIResponse(text);
+        appendAIMessage(res.text, res.action);
+      }, 550);
+    }
+
+    document.getElementById('aiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const val = input.value;
+      input.value = '';
+      handleUserQuery(val);
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    setAIMode('scaleup');
+  </script>
+</body>
+</html>
